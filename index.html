@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 4 English: Adjectives -ed and -ing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#e0f2fe 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93c5fd; 
+            border-radius: 4px;
+        }
+
+        .paper-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5e7eb;
+        }
+
+        .question-card {
+            transition: transform 0.2s;
+        }
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hint-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        .hint-btn.active + .hint-content {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .correct-answer {
+            background-color: #dcfce7 !important; /* Green-100 */
+            border-color: #22c55e !important;
+        }
+        
+        .incorrect-answer {
+            background-color: #fee2e2 !important; /* Red-100 */
+            border-color: #ef4444 !important;
+        }
+
+        /* Fun Header Gradient */
+        .header-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="header-gradient text-white p-6 shadow-lg mb-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+                <h1 class="text-3xl font-bold mb-2 md:mb-0"><i class="fas fa-book-open mr-2"></i>English Grammar Assessment</h1>
+                <div class="bg-white/20 px-4 py-1 rounded-full text-sm font-semibold backdrop-blur-sm">
+                    Grade 4 | Term 1
+                </div>
+            </div>
+            
+            <div class="bg-white text-gray-800 p-4 rounded-lg shadow-inner grid grid-cols-1 md:grid-cols-3 gap-4 text-lg">
+                <div>
+                    <span class="font-bold text-blue-600 block text-xs uppercase tracking-wider">Teacher</span>
+                    MD Showket Hasan
+                </div>
+                <div>
+                    <label class="font-bold text-blue-600 block text-xs uppercase tracking-wider">Student Name</label>
+                    <input type="text" id="studentName" placeholder="Enter Name..." class="w-full bg-transparent border-b-2 border-gray-300 focus:border-blue-500 outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="font-bold text-blue-600 block text-xs uppercase tracking-wider">Student Number</label>
+                    <input type="text" id="studentNumber" placeholder="Enter Number..." class="w-full bg-transparent border-b-2 border-gray-300 focus:border-blue-500 outline-none transition-colors">
+                </div>
+            </div>
+            <div class="mt-4 text-center text-white/90 text-sm">
+                Topic: <strong>Adjectives ending in -ed and -ing</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4">
+        
+        <!-- INTRO INSTRUCTION -->
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8 rounded paper-shadow">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-lightbulb text-yellow-400 text-xl"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-yellow-700">
+                        <strong>Instructions:</strong> Read each question carefully. Use the <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded border border-blue-200"><i class="fas fa-magic mr-1"></i>Hint</span> button if you get stuck!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <form id="quizForm">
+            
+            <!-- SECTION 1 -->
+            <div class="mb-12">
+                <div class="flex items-center mb-6">
+                    <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow">1</span>
+                    <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-blue-200 pb-1 flex-grow">Multiple Choice Questions (25 Marks)</h2>
+                </div>
+
+                <!-- Part A: Theory -->
+                <h3 class="text-xl font-semibold text-blue-700 mb-4 mt-6 italic">Part A: Grammar Guidelines</h3>
+                
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- Q1 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q1" data-correct="B">
+                        <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">1</span>
+                        <p class="text-lg font-medium mb-4">According to the "Golden Rule" of grammar, adjectives ending in <strong>-ed</strong> are generally used to describe:</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q1" value="A" class="mr-3 w-4 h-4 text-blue-600"> The cause of an event</label>
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q1" value="B" class="mr-3 w-4 h-4 text-blue-600"> A person's feelings or emotions</label>
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q1" value="C" class="mr-3 w-4 h-4 text-blue-600"> The color of an object</label>
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q1" value="D" class="mr-3 w-4 h-4 text-blue-600"> The speed of an action</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 hover:text-blue-700 mt-2 font-semibold focus:outline-none"><i class="fas fa-magic mr-1"></i>Need a Hint?</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic bg-gray-50 p-2 rounded border border-gray-100">Hint: Think about the person inside the picture. Are they receiving the feeling or creating it?</div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q2" data-correct="A">
+                         <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">2</span>
+                        <p class="text-lg font-medium mb-4">Adjectives ending in <strong>-ing</strong> generally describe:</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q2" value="A" class="mr-3 w-4 h-4 text-blue-600"> The thing or person that causes an emotion</label>
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q2" value="B" class="mr-3 w-4 h-4 text-blue-600"> How a person feels inside</label>
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q2" value="C" class="mr-3 w-4 h-4 text-blue-600"> Past tense verbs only</label>
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q2" value="D" class="mr-3 w-4 h-4 text-blue-600"> Plural nouns</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 hover:text-blue-700 mt-2 font-semibold focus:outline-none"><i class="fas fa-magic mr-1"></i>Need a Hint?</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic bg-gray-50 p-2 rounded border border-gray-100">Hint: If a movie makes you laugh, the movie is the _______.</div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q3" data-correct="C">
+                         <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">3</span>
+                        <p class="text-lg font-medium mb-4">Which sentence structure is correct according to the study notes?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q3" value="A" class="mr-3 w-4 h-4 text-blue-600"> I am boring.</label>
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q3" value="B" class="mr-3 w-4 h-4 text-blue-600"> The lesson is bored.</label>
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q3" value="C" class="mr-3 w-4 h-4 text-blue-600"> I am bored.</label>
+                            <label class="flex items-center p-3 rounded hover:bg-blue-50 cursor-pointer border border-transparent transition-all"><input type="radio" name="q3" value="D" class="mr-3 w-4 h-4 text-blue-600"> The bored is lesson.</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 hover:text-blue-700 mt-2 font-semibold focus:outline-none"><i class="fas fa-magic mr-1"></i>Need a Hint?</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic bg-gray-50 p-2 rounded border border-gray-100">Hint: A person feels the emotion. A thing creates it.</div>
+                    </div>
+                </div>
+
+                <!-- Part B: Analytical -->
+                <h3 class="text-xl font-semibold text-blue-700 mb-4 mt-12 italic">Part B: Data Analysis</h3>
+                
+                <!-- Table 1 -->
+                <div class="bg-white p-4 rounded-lg shadow-md border-t-4 border-purple-400 mb-6 overflow-hidden">
+                    <h4 class="font-bold text-gray-700 mb-2">Table 1: Student Activity Log</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-purple-100 text-purple-800">
+                                    <th class="p-3 border-b border-purple-200">Student</th>
+                                    <th class="p-3 border-b border-purple-200">Activity</th>
+                                    <th class="p-3 border-b border-purple-200">Result</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <tr class="border-b border-gray-100">
+                                    <td class="p-3">Sarah</td>
+                                    <td class="p-3">Reading a History Book</td>
+                                    <td class="p-3">She wants to read more.</td>
+                                </tr>
+                                <tr class="border-b border-gray-100 bg-gray-50">
+                                    <td class="p-3">John</td>
+                                    <td class="p-3">Watching a 3-hour movie</td>
+                                    <td class="p-3">He fell asleep.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">Mike</td>
+                                    <td class="p-3">Riding a Rollercoaster</td>
+                                    <td class="p-3">He is screaming with joy.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Q6 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q6" data-correct="C">
+                        <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">6</span>
+                        <p class="text-lg font-medium mb-4">Based on Table 1, how does John feel?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q6" value="A" class="mr-2"> Interested</label>
+                            <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q6" value="B" class="mr-2"> Excited</label>
+                            <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q6" value="C" class="mr-2"> Bored</label>
+                            <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q6" value="D" class="mr-2"> Annoying</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 mt-2"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic bg-gray-50 p-2 rounded">Hint: Look at the "Result" column. Falling asleep usually happens when you lack interest.</div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q7" data-correct="B">
+                        <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">7</span>
+                        <p class="text-lg font-medium mb-4">Based on Table 1, how would Mike describe the Rollercoaster?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q7" value="A" class="mr-2"> It is excited.</label>
+                            <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q7" value="B" class="mr-2"> It is exciting.</label>
+                            <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q7" value="C" class="mr-2"> It is bored.</label>
+                            <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q7" value="D" class="mr-2"> It is tiring.</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 mt-2"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic bg-gray-50 p-2 rounded">Hint: The rollercoaster is the "Thing." Does the thing end in -ed or -ing?</div>
+                    </div>
+                </div>
+                
+                 <!-- Q8 inserted here for flow -->
+                 <div class="question-card bg-white p-6 rounded-lg paper-shadow relative mt-6" data-id="q8" data-correct="C">
+                    <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">8</span>
+                    <p class="text-lg font-medium mb-4">Look at Sarah in Table 1. Which sentence is true?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q8" value="A" class="mr-2"> Sarah is interesting in history.</label>
+                        <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q8" value="B" class="mr-2"> History is interested to Sarah.</label>
+                        <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q8" value="C" class="mr-2"> Sarah is interested in history.</label>
+                        <label class="flex items-center p-2 rounded hover:bg-purple-50 cursor-pointer"><input type="radio" name="q8" value="D" class="mr-2"> Sarah is boring.</label>
+                    </div>
+                    <button type="button" class="hint-btn text-xs text-blue-500 mt-2"><i class="fas fa-magic mr-1"></i>Hint</button>
+                    <div class="hint-content text-sm text-gray-500 mt-1 italic bg-gray-50 p-2 rounded">Hint: Sarah has the feeling inside her head.</div>
+                </div>
+
+                <!-- Table 2 -->
+                <div class="bg-white p-4 rounded-lg shadow-md border-t-4 border-red-400 my-6 overflow-hidden">
+                    <h4 class="font-bold text-gray-700 mb-2">Table 2: Animal Encounters</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-red-100 text-red-800">
+                                    <th class="p-3 border-b border-red-200">Animal</th>
+                                    <th class="p-3 border-b border-red-200">Sound Level</th>
+                                    <th class="p-3 border-b border-red-200">Human Reaction</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <tr class="border-b border-gray-100">
+                                    <td class="p-3"><i class="fas fa-paw mr-2 text-yellow-600"></i>Lion</td>
+                                    <td class="p-3">Very Loud (Roar)</td>
+                                    <td class="p-3">Shaking knees, scared.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3"><i class="fas fa-bug mr-2 text-gray-600"></i>Fly</td>
+                                    <td class="p-3">Constant buzzing</td>
+                                    <td class="p-3">Covering ears, angry.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Q9 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q9" data-correct="B">
+                        <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">9</span>
+                        <p class="text-lg font-medium mb-4">Based on Table 2, the noise the fly makes is:</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-2 rounded hover:bg-red-50 cursor-pointer"><input type="radio" name="q9" value="A" class="mr-2"> Annoyed</label>
+                            <label class="flex items-center p-2 rounded hover:bg-red-50 cursor-pointer"><input type="radio" name="q9" value="B" class="mr-2"> Annoying</label>
+                            <label class="flex items-center p-2 rounded hover:bg-red-50 cursor-pointer"><input type="radio" name="q9" value="C" class="mr-2"> Frightened</label>
+                            <label class="flex items-center p-2 rounded hover:bg-red-50 cursor-pointer"><input type="radio" name="q9" value="D" class="mr-2"> Excited</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 mt-2"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic bg-gray-50 p-2 rounded">Hint: The noise causes the anger. The noise is the cause.</div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q10" data-correct="B">
+                        <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">10</span>
+                        <p class="text-lg font-medium mb-4">Based on Table 2, the human seeing the Lion feels:</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-2 rounded hover:bg-red-50 cursor-pointer"><input type="radio" name="q10" value="A" class="mr-2"> Frightening</label>
+                            <label class="flex items-center p-2 rounded hover:bg-red-50 cursor-pointer"><input type="radio" name="q10" value="B" class="mr-2"> Frightened</label>
+                            <label class="flex items-center p-2 rounded hover:bg-red-50 cursor-pointer"><input type="radio" name="q10" value="C" class="mr-2"> Boring</label>
+                            <label class="flex items-center p-2 rounded hover:bg-red-50 cursor-pointer"><input type="radio" name="q10" value="D" class="mr-2"> Bored</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 mt-2"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic bg-gray-50 p-2 rounded">Hint: The human is the receiver of the scare.</div>
+                    </div>
+                </div>
+
+                <!-- Part C: Contextual Grammar -->
+                <h3 class="text-xl font-semibold text-blue-700 mb-4 mt-12 italic">Part C: Grammar in Context</h3>
+                
+                <div class="grid grid-cols-1 gap-4">
+                     <!-- Q11 -->
+                     <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q11" data-correct="B">
+                         <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">11</span>
+                        <p class="text-lg font-medium mb-4">I worked for 10 hours today. I had a very ______ day.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q11" value="A" class="mr-2"> Tired</label>
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q11" value="B" class="mr-2"> Tiring</label>
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q11" value="C" class="mr-2"> Tires</label>
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q11" value="D" class="mr-2"> Tored</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 mt-2"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic">Hint: Describe the day (the thing), not the person.</div>
+                    </div>
+
+                    <!-- Q12 -->
+                     <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q12" data-correct="B">
+                        <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">12</span>
+                        <p class="text-lg font-medium mb-4">The news was very ______. We were all surprised.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q12" value="A" class="mr-2"> Surprised</label>
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q12" value="B" class="mr-2"> Surprising</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 mt-2"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic">Hint: The news caused the feeling.</div>
+                    </div>
+
+                    <!-- Q13 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q13" data-correct="B">
+                         <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">13</span>
+                        <p class="text-lg font-medium mb-4">I don't understand these instructions. I am totally ______.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q13" value="A" class="mr-2"> Confusing</label>
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q13" value="B" class="mr-2"> Confused</label>
+                        </div>
+                         <button type="button" class="hint-btn text-xs text-blue-500 mt-2"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic">Hint: Describes your internal mental state.</div>
+                    </div>
+
+                    <!-- Q14 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow relative" data-id="q14" data-correct="B">
+                         <span class="absolute top-4 right-4 text-gray-300 font-bold text-4xl opacity-20">14</span>
+                        <p class="text-lg font-medium mb-4">My brother talks about math all day. He is a very ______ person.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q14" value="A" class="mr-2"> Bored</label>
+                            <label class="p-2 border rounded hover:bg-gray-50 cursor-pointer"><input type="radio" name="q14" value="B" class="mr-2"> Boring</label>
+                        </div>
+                        <button type="button" class="hint-btn text-xs text-blue-500 mt-2"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic">Hint: Be careful! We are describing his personality (the cause), not his feelings.</div>
+                    </div>
+                </div>
+
+                <!-- Part D: Cloze Test -->
+                <h3 class="text-xl font-semibold text-blue-700 mb-4 mt-12 italic">Part D: Cloze Test</h3>
+                <div class="bg-blue-50 p-6 rounded-lg border border-blue-200 mb-6">
+                    <p class="leading-loose text-lg text-justify">
+                        Yesterday, I went to the cinema. I was very <span class="font-bold text-blue-600">[16]</span> to see the new superhero movie because the trailer looked <span class="font-bold text-blue-600">[17]</span>. However, the movie was actually very long and slow. After one hour, I started to feel <span class="font-bold text-blue-600">[18]</span>. My sister was <span class="font-bold text-blue-600">[19]</span> because the people behind us were talking loudly. Their behavior was very <span class="font-bold text-blue-600">[20]</span>.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- 16 -->
+                    <div class="question-card bg-white p-4 rounded paper-shadow text-center" data-id="q16" data-correct="B">
+                        <label class="block font-bold mb-2 text-blue-600">16.</label>
+                        <select name="q16" class="w-full p-2 border rounded">
+                            <option value="">Select...</option>
+                            <option value="A">Exciting</option>
+                            <option value="B">Excited</option>
+                            <option value="C">Excite</option>
+                            <option value="D">Excitement</option>
+                        </select>
+                        <div class="hint-btn text-xs text-blue-500 cursor-pointer mt-1"><i class="fas fa-question-circle"></i> Hint</div>
+                        <div class="hint-content text-xs italic">Hint: How did 'I' feel?</div>
+                    </div>
+                     <!-- 17 -->
+                     <div class="question-card bg-white p-4 rounded paper-shadow text-center" data-id="q17" data-correct="A">
+                        <label class="block font-bold mb-2 text-blue-600">17.</label>
+                        <select name="q17" class="w-full p-2 border rounded">
+                            <option value="">Select...</option>
+                            <option value="A">Exciting</option>
+                            <option value="B">Excited</option>
+                        </select>
+                         <div class="hint-btn text-xs text-blue-500 cursor-pointer mt-1"><i class="fas fa-question-circle"></i> Hint</div>
+                         <div class="hint-content text-xs italic">Hint: Describing the trailer.</div>
+                    </div>
+                    <!-- 18 -->
+                    <div class="question-card bg-white p-4 rounded paper-shadow text-center" data-id="q18" data-correct="B">
+                        <label class="block font-bold mb-2 text-blue-600">18.</label>
+                        <select name="q18" class="w-full p-2 border rounded">
+                            <option value="">Select...</option>
+                            <option value="A">Boring</option>
+                            <option value="B">Bored</option>
+                        </select>
+                        <div class="hint-btn text-xs text-blue-500 cursor-pointer mt-1"><i class="fas fa-question-circle"></i> Hint</div>
+                        <div class="hint-content text-xs italic">Hint: My feeling during the movie.</div>
+                    </div>
+                     <!-- 19 -->
+                     <div class="question-card bg-white p-4 rounded paper-shadow text-center" data-id="q19" data-correct="B">
+                        <label class="block font-bold mb-2 text-blue-600">19.</label>
+                        <select name="q19" class="w-full p-2 border rounded">
+                            <option value="">Select...</option>
+                            <option value="A">Annoying</option>
+                            <option value="B">Annoyed</option>
+                        </select>
+                         <div class="hint-btn text-xs text-blue-500 cursor-pointer mt-1"><i class="fas fa-question-circle"></i> Hint</div>
+                         <div class="hint-content text-xs italic">Hint: Sister's feeling.</div>
+                    </div>
+                     <!-- 20 -->
+                     <div class="question-card bg-white p-4 rounded paper-shadow text-center" data-id="q20" data-correct="A">
+                        <label class="block font-bold mb-2 text-blue-600">20.</label>
+                        <select name="q20" class="w-full p-2 border rounded">
+                            <option value="">Select...</option>
+                            <option value="A">Annoying</option>
+                            <option value="B">Annoyed</option>
+                        </select>
+                         <div class="hint-btn text-xs text-blue-500 cursor-pointer mt-1"><i class="fas fa-question-circle"></i> Hint</div>
+                         <div class="hint-content text-xs italic">Hint: Behavior is the cause.</div>
+                    </div>
+                </div>
+
+                <!-- Part E: Reading -->
+                <h3 class="text-xl font-semibold text-blue-700 mb-4 mt-12 italic">Part E: Passage Reading</h3>
+                <div class="bg-gray-100 p-6 rounded-lg border-l-4 border-gray-400 mb-6 italic text-gray-700">
+                    "Many English learners find adjectives ending in '-ed' and '-ing' confusing. The rule is simple. -Ed adjectives describe a feeling. They tell us how a person feels. -Ing adjectives describe the cause of the feeling. They describe the thing or person that makes you feel that way. For example: A boring lesson makes you feel bored."
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- Q21 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow" data-id="q21" data-correct="C">
+                        <p class="font-medium mb-2">21. According to the text, what creates the emotion?</p>
+                        <div class="space-y-1">
+                            <label class="block cursor-pointer"><input type="radio" name="q21" value="A"> The -ed adjective</label>
+                            <label class="block cursor-pointer"><input type="radio" name="q21" value="B"> The person's sleepiness</label>
+                            <label class="block cursor-pointer"><input type="radio" name="q21" value="C"> The -ing adjective (The Cause)</label>
+                        </div>
+                    </div>
+                    <!-- Q22 -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow" data-id="q22" data-correct="B">
+                        <p class="font-medium mb-2">22. If a map is "confusing," what is the result for the driver?</p>
+                        <div class="space-y-1">
+                            <label class="block cursor-pointer"><input type="radio" name="q22" value="A"> The driver is confusing.</label>
+                            <label class="block cursor-pointer"><input type="radio" name="q22" value="B"> The driver is confused.</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="mb-12">
+                <div class="flex items-center mb-6">
+                    <span class="bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow">2</span>
+                    <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-green-200 pb-1 flex-grow">Open-Ended Questions (10 Marks)</h2>
+                </div>
+                
+                <p class="text-gray-500 italic mb-4">Answer briefly in one or two words/sentences.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Q26 Book -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow border-t-4 border-yellow-400">
+                        <h4 class="font-bold text-gray-700 mb-2">26. Book Review</h4>
+                        <div class="flex items-center mb-2">
+                            <div class="text-yellow-400 text-sm mr-2">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-xs bg-gray-200 px-2 rounded">Reader Comment: "Learned so much!"</span>
+                        </div>
+                        <p class="mb-2">The book is _________________.</p>
+                        <input type="text" class="w-full border-b-2 border-gray-300 focus:border-green-500 outline-none p-1 bg-gray-50 focus:bg-white" placeholder="Type answer here...">
+                        <button type="button" class="hint-btn text-xs text-green-600 mt-2 block"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic">Hint: The book is the cause of the reader's attention. Use -ing.</div>
+                    </div>
+
+                    <!-- Q27 Battery -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow border-t-4 border-red-500">
+                        <h4 class="font-bold text-gray-700 mb-2">27. Battery Status</h4>
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-battery-quarter text-red-500 text-2xl mr-2"></i>
+                            <span class="text-xs text-red-600 font-bold">1% - Needs Charging</span>
+                        </div>
+                        <p class="mb-2">If this battery were a person, how would they feel?</p>
+                        <input type="text" class="w-full border-b-2 border-gray-300 focus:border-green-500 outline-none p-1 bg-gray-50 focus:bg-white" placeholder="Type answer here...">
+                         <button type="button" class="hint-btn text-xs text-green-600 mt-2 block"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic">Hint: Describe the internal feeling of low energy. Use -ed.</div>
+                    </div>
+
+                    <!-- Q28 Ghost -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow border-t-4 border-gray-800">
+                        <h4 class="font-bold text-gray-700 mb-2">28. Ghost House Logic</h4>
+                        <table class="w-full text-xs text-left mb-2">
+                            <tr class="bg-gray-100"><th class="p-1">Attraction</th><th class="p-1">Scream Level</th></tr>
+                            <tr><td class="p-1">Petting Zoo</td><td class="p-1">Low</td></tr>
+                            <tr><td class="p-1">Ghost House</td><td class="p-1 font-bold text-red-600">High (AAAAH!)</td></tr>
+                        </table>
+                        <p class="mb-2">The Ghost House is _________________.</p>
+                        <input type="text" class="w-full border-b-2 border-gray-300 focus:border-green-500 outline-none p-1 bg-gray-50 focus:bg-white" placeholder="Type answer here...">
+                    </div>
+
+                    <!-- Q29 Math -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow border-t-4 border-blue-500">
+                        <h4 class="font-bold text-gray-700 mb-2">29. Math Logic</h4>
+                        <div class="bg-blue-50 p-2 rounded text-center font-mono text-sm mb-2 text-blue-800">
+                            Student + Math Problem = Confusion
+                        </div>
+                        <p class="mb-2">The math problem is _________________.</p>
+                        <input type="text" class="w-full border-b-2 border-gray-300 focus:border-green-500 outline-none p-1 bg-gray-50 focus:bg-white" placeholder="Type answer here...">
+                    </div>
+
+                    <!-- Q30 The Fly -->
+                    <div class="question-card bg-white p-6 rounded-lg paper-shadow col-span-1 md:col-span-2">
+                        <h4 class="font-bold text-gray-700 mb-2">30. Creative Writing: The Fly</h4>
+                        <p class="mb-2 text-sm italic">Scenario: A fly is buzzing around your head while you try to sleep.</p>
+                        <p class="mb-2">Complete: "I am ____________ because the fly is ____________."</p>
+                        <input type="text" class="w-full border-b-2 border-gray-300 focus:border-green-500 outline-none p-1 bg-gray-50 focus:bg-white" placeholder="Fill in both blanks...">
+                        <button type="button" class="hint-btn text-xs text-green-600 mt-2 block"><i class="fas fa-magic mr-1"></i>Hint</button>
+                        <div class="hint-content text-sm text-gray-500 mt-1 italic">Hint: First blank = Your feeling. Second blank = The fly's characteristic.</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-8 mb-12">
+                <button type="button" onclick="calculateScore()" class="bg-gradient-to-r from-green-500 to-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-xl text-xl">
+                    <i class="fas fa-check-circle mr-2"></i> Submit Exam
+                </button>
+            </div>
+
+        </form>
+
+        <!-- RESULTS SECTION (Hidden initially) -->
+        <div id="resultSection" class="hidden bg-white p-8 rounded-xl shadow-2xl border border-gray-200 mb-12 text-center animate-pulse-once">
+            <div class="text-6xl text-blue-600 mb-4"><i class="fas fa-award"></i></div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Assessment Complete!</h2>
+            <p class="text-xl text-gray-600 mb-6">Your Score (MCQ): <span id="scoreDisplay" class="font-bold text-blue-600 text-2xl">0</span> / 25</p>
+            
+            <div class="bg-gray-50 text-left p-6 rounded-lg mb-6 border border-gray-200">
+                <h3 class="font-bold text-gray-700 border-b border-gray-300 pb-2 mb-4">Suggested Answers (Open-Ended):</h3>
+                <ul class="list-disc list-inside text-sm space-y-2 text-gray-600">
+                    <li><strong>Q26:</strong> Interesting</li>
+                    <li><strong>Q27:</strong> Tired / Drained</li>
+                    <li><strong>Q28:</strong> Frightening / Scary</li>
+                    <li><strong>Q29:</strong> Confusing</li>
+                    <li><strong>Q30:</strong> Annoyed ... annoying</li>
+                </ul>
+            </div>
+
+            <button onclick="downloadReport()" class="inline-block bg-blue-600 text-white font-bold py-2 px-6 rounded hover:bg-blue-700 transition cursor-pointer">
+                <i class="fas fa-file-word mr-2"></i> Download Grading Report
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12 text-center text-sm">
+        <p>&copy; 2025 Grade 4 English Department.</p>
+        <p class="text-gray-400 mt-2">Prepared by MD Showket Hasan.</p>
+    </footer>
+
+    <script>
+        // Toggle Hint Visibility
+        document.querySelectorAll('.hint-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('active');
+            });
+        });
+
+        // Grading Logic
+        function calculateScore() {
+            let score = 0;
+            const totalMCQ = 22; // There are 22 distinct MCQ data-ids in the markup above (some grouped)
+            
+            // Loop through all questions defined with data-correct
+            const questions = document.querySelectorAll('.question-card[data-correct]');
+            
+            questions.forEach(card => {
+                const qId = card.getAttribute('data-id');
+                const correctVal = card.getAttribute('data-correct');
+                const selected = document.querySelector(`input[name="${qId}"]:checked`) || document.querySelector(`select[name="${qId}"]`);
+                
+                // Reset styles
+                card.classList.remove('correct-answer', 'incorrect-answer');
+
+                let userVal = "";
+                if(selected) {
+                    userVal = selected.value; // Works for both radio and select
+                }
+
+                if (userVal === correctVal) {
+                    score++;
+                    card.classList.add('correct-answer'); // Visual feedback
+                } else {
+                    card.classList.add('incorrect-answer'); // Visual feedback
+                }
+            });
+
+            // Display Results
+            const resultSection = document.getElementById('resultSection');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            
+            scoreDisplay.innerText = score;
+            resultSection.classList.remove('hidden');
+            
+            // Smooth scroll to result
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Download Report Logic
+        function downloadReport() {
+            const name = document.getElementById('studentName').value || "Student";
+            const number = document.getElementById('studentNumber').value || "N/A";
+            const score = document.getElementById('scoreDisplay').innerText;
+            
+            const reportContent = `
+GRADE 4 GRAMMAR ASSESSMENT REPORT
+--------------------------------
+Student Name: ${name}
+Student Number: ${number}
+Date: ${new Date().toLocaleDateString()}
+
+--------------------------------
+RESULTS
+--------------------------------
+Score (MCQ): ${score} / 25
+
+--------------------------------
+SECTION 2: SUGGESTED ANSWERS
+--------------------------------
+Q26: Interesting
+Q27: Tired / Drained
+Q28: Frightening / Scary
+Q29: Confusing
+Q30: Annoyed ... annoying
+
+--------------------------------
+Teacher: MD Showket Hasan
+`;
+            
+            const blob = new Blob([reportContent], { type: "text/plain" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${name.replace(/ /g, "_")}_Grammar_Report.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
